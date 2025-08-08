@@ -1,0 +1,3 @@
+bhai ek app banana hai jisme billing system banana hai grosory shop ka jisme dukandar/admin uske shop ke items add kr sake edit delete kr sake or ek me wo hi dukandar bill generate  ke liye un items me se select kr sake or items me name price required or descrtion option rahega or jo tujhe lagta hai reqired ho sake essa kuch add kr dena or order ki details bhi db me store krna rahegi or analytic bhi show krna rahega ki konsa product ki jada sell hai or today ki sell or month ki week ki year ki sell etc jo bhi terko lage or ek bill ka format bana dena jisme shop ka name biller ka name gst number etc. add kr sake admin or admin unko edit bhi kr sake 
+
+ye app essi tecnology me bana ke isse host krna free ho sake ya jada cost naa lage

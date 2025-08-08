@@ -1,0 +1,20 @@
+{
+  "name": "grocery-billing-app",
+  "version": "1.0.0",
+  "description": "Grocery shop billing system with items CRUD, billing, analytics, and settings.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node src/server.js",
+    "prod": "NODE_ENV=production node src/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "9.6.0",
+    "cors": "2.8.5",
+    "dayjs": "1.11.13",
+    "dotenv": "^16.3.1",
+    "express": "4.19.2",
+    "morgan": "1.10.0"
+  }
+}

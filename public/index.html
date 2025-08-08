@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Grocery Billing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <h1>🛒 Grocery Billing</h1>
+      <nav class="tabs">
+        <button class="tab-btn" data-tab="items">Items</button>
+        <button class="tab-btn" data-tab="billing">Billing</button>
+        <button class="tab-btn" data-tab="orders">Orders</button>
+        <button class="tab-btn" data-tab="customers">Customers</button>
+        <button class="tab-btn" data-tab="analytics">Analytics</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-items" class="tab active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Items</h2>
+          <div class="actions">
+            <input id="item-search" class="input" placeholder="Search items..." />
+            <label class="checkbox"><input type="checkbox" id="show-active" checked /> Active only</label>
+            <button id="btn-refresh-items" class="btn">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="item-form" class="grid">
+            <input type="hidden" id="item-id" />
+            <div class="field">
+              <label>Name*</label>
+              <input id="item-name" class="input" placeholder="e.g. Sugar 1kg" required />
+            </div>
+            <div class="field">
+              <label>Price*</label>
+              <input id="item-price" class="input" placeholder="e.g. 75" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="field span-2">
+              <label>Stock Qty</label>
+              <input id="item-stock" class="input" type="number" step="0.01" min="0" placeholder="Current stock" />
+            </div>
+            <div class="field">
+              <label>Low Stock Threshold</label>
+              <input id="item-threshold" class="input" type="number" step="0.01" min="0" placeholder="e.g. 5" />
+            </div>
+            <div class="field span-2">
+              <label>Description</label>
+              <input id="item-desc" class="input" placeholder="Optional" />
+            </div>
+            <div class="field span-2 right">
+              <button type="submit" class="btn primary">💾 Save</button>
+              <button type="button" id="item-reset" class="btn">Reset</button>
+            </div>
+          </form>
+
+            <div class="table-wrapper">
+              <table id="items-table" class="table">
+                <thead>
+                  <tr><th>Name</th><th>Price</th><th>Stock</th><th>Description</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="row">
+              <input id="stock-delta-id" class="input" type="number" placeholder="Item ID" style="max-width:120px" />
+              <input id="stock-delta-val" class="input" type="number" step="0.01" placeholder="Adjust stock (e.g., 10 or -2)" style="max-width:240px" />
+              <button id="btn-adjust-stock" class="btn">Adjust Stock</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="tab-billing" class="tab">
+      <div class="card">
+        <div class="card-header">
+          <h2>Billing</h2>
+          <div class="actions">
+            <input id="bill-search" class="input" placeholder="Search items to add..." />
+            <button id="btn-add-selected" class="btn">Add Selected</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Customer Details Form -->
+          <form id="customer-form" class="grid" style="margin-bottom: 20px; border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px;">
+            <h3 style="grid-column: span 2; margin: 0 0 16px 0; color: #1e293b;">Customer Details</h3>
+            <div class="field">
+              <label>Select Customer (Optional)</label>
+              <select id="customer-select" class="input">
+                <option value="">-- Select Existing Customer --</option>
+              </select>
+            </div>
+            <div class="field">
+              <button type="button" id="btn-new-customer" class="btn" style="margin-top: 26px;">➕ New Customer</button>
+            </div>
+            <div class="field">
+              <label>Customer Name</label>
+              <input id="customer-name" class="input" placeholder="Enter customer name" />
+            </div>
+            <div class="field">
+              <label>Phone Number</label>
+              <input id="customer-phone" class="input" placeholder="Enter phone number" />
+            </div>
+            
+            <!-- Payment Split Section -->
+            <div class="field span-2">
+              <h4 style="margin: 16px 0 8px 0; color: #1e293b;">💰 Payment Breakdown</h4>
+              <div class="grid" style="gap: 8px;">
+                <div class="field">
+                  <label>💵 Cash Paid</label>
+                  <input id="cash-paid" class="input" type="number" min="0" step="0.01" value="0" placeholder="0.00" />
+                </div>
+                <div class="field">
+                  <label>💳 Online Paid</label>
+                  <input id="online-paid" class="input" type="number" min="0" step="0.01" value="0" placeholder="0.00" />
+                </div>
+                <div class="field">
+                  <label>📝 Udhar Amount</label>
+                  <input id="udhar-amount" class="input" type="number" min="0" step="0.01" value="0" placeholder="0.00" />
+                </div>
+                <div class="field">
+                  <label><strong>Total Payment</strong></label>
+                  <input id="total-payment" class="input" readonly style="background: #f1f5f9; font-weight: bold;" value="0.00" />
+                </div>
+              </div>
+              <div id="payment-validation" style="margin-top: 8px; font-size: 14px;"></div>
+            </div>
+          </form>
+          
+          <div class="grid-2">
+          <div>
+            <div class="table-wrapper">
+              <table id="bill-items-table" class="table">
+                <thead>
+                  <tr><th>Select</th><th>Name</th><th>Price</th><th>Stock</th><th>Add</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Cart</h3>
+            <div class="table-wrapper">
+              <table id="cart-table" class="table">
+                <thead>
+                  <tr><th>Name</th><th>Qty</th><th>Unit Price</th><th>Line Total</th><th>Remove</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="row">
+              <label>Discount: <input id="discount" class="input" type="number" min="0" step="0.01" value="0" /></label>
+            </div>
+            <div id="totals" class="totals"></div>
+            <div class="row">
+              <button id="btn-generate-bill" class="btn primary">🧾 Generate Bill</button>
+              <button id="btn-clear-form" class="btn">🧹 Clear Form</button>
+              <button id="btn-print" class="btn">🖨️ Print</button>
+            </div>
+
+            <div id="bill-preview" class="bill">
+              <div id="bill-header"></div>
+              <div id="bill-body"></div>
+              <div id="bill-footer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="tab">
+      <div class="card">
+        <div class="card-header">
+          <h2>Orders Management</h2>
+          <div class="actions">
+            <select id="orders-range" class="input">
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month" selected>This Month</option>
+              <option value="year">This Year</option>
+            </select>
+            <button id="btn-refresh-orders" class="btn">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-wrapper">
+            <table id="orders-table" class="table">
+              <thead>
+                <tr>
+                  <th>Bill No</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Payment</th>
+                  <th>Total</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-customers" class="tab">
+      <div class="card">
+        <div class="card-header">
+          <h2>Customer Management</h2>
+          <div class="actions">
+            <input id="customer-search" class="input" placeholder="Search customers..." />
+            <label class="checkbox"><input type="checkbox" id="show-active-customers" checked /> Active only</label>
+            <button id="btn-refresh-customers" class="btn">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Customer Form -->
+          <form id="customer-crud-form" class="grid" style="margin-bottom: 20px; border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px;">
+            <input type="hidden" id="customer-crud-id" />
+            <h3 style="grid-column: span 2; margin: 0 0 16px 0; color: #1e293b;">Add/Edit Customer</h3>
+            <div class="field">
+              <label>Name*</label>
+              <input id="customer-crud-name" class="input" placeholder="Customer name" required />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input id="customer-crud-phone" class="input" placeholder="Phone number" />
+            </div>
+            <div class="field span-2">
+              <label>Address</label>
+              <input id="customer-crud-address" class="input" placeholder="Address (optional)" />
+            </div>
+            <div class="field span-2 right">
+              <button type="submit" class="btn primary">💾 Save Customer</button>
+              <button type="button" id="customer-crud-reset" class="btn">Reset</button>
+            </div>
+          </form>
+
+          <!-- Customers Table -->
+          <div class="table-wrapper">
+            <table id="customers-table" class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Balance Due</th>
+                  <th>Total Purchases</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          
+          <!-- Udhari Management -->
+          <div class="grid" style="margin-top: 20px; border: 1px solid #f59e0b; padding: 16px; border-radius: 8px; background: #fffbeb;">
+            <h3 style="grid-column: span 2; margin: 0 0 16px 0; color: #92400e;">💳 Update Customer Payment</h3>
+            <div class="field">
+              <label>Customer ID</label>
+              <input id="payment-customer-id" class="input" type="number" placeholder="Customer ID" />
+            </div>
+            <div class="field">
+              <label>Amount Paid</label>
+              <input id="payment-amount" class="input" type="number" step="0.01" placeholder="Amount received" />
+            </div>
+            <div class="field span-2 right">
+              <button id="btn-update-payment" class="btn" style="background: #f59e0b; color: white;">💰 Update Payment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-analytics" class="tab">
+      <div class="card">
+        <div class="card-header">
+          <h2>Analytics</h2>
+          <div class="actions">
+            <select id="range" class="input">
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month" selected>This Month</option>
+              <option value="year">This Year</option>
+            </select>
+            <button id="btn-refresh-analytics" class="btn">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="summary" class="summary"></div>
+          <h3>Sales (Daily)</h3>
+          <div class="chart">
+            <canvas id="salesChart"></canvas>
+          </div>
+          <div class="chart-legend"><span class="legend-dot"></span> Total Sales Amount</div>
+          <h3 style="margin-top:16px;">Top Products</h3>
+          <div class="table-wrapper">
+            <table id="top-products" class="table">
+              <thead>
+                <tr><th>Product</th><th>Quantity</th><th>Revenue</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <div class="card-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="card-body">
+          <form id="settings-form" class="grid">
+            <div class="field span-2">
+              <label>Shop Name</label>
+              <input id="shop_name" class="input" placeholder="Your Shop" />
+            </div>
+            <div class="field">
+              <label>Biller Name</label>
+              <input id="biller_name" class="input" placeholder="Cashier" />
+            </div>
+            <div class="field">
+              <label>GST Number</label>
+              <input id="gst_number" class="input" placeholder="GSTIN" />
+            </div>
+            <div class="field span-2">
+              <label>Address</label>
+              <input id="address" class="input" placeholder="Street, City" />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input id="phone" class="input" placeholder="Phone" />
+            </div>
+            <div class="field">
+              <label>GST %</label>
+              <input id="gst_percent" class="input" type="number" min="0" step="0.01" />
+            </div>
+            <div class="field span-2 right">
+              <button type="submit" class="btn primary">💾 Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

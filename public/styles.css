@@ -1,0 +1,566 @@
+:root{--bg:#f7fafc;--panel:#ffffff;--panel-2:#f9fbff;--text:#0f172a;--muted:#4b5563;--brand:#0ea5e9;--brand-2:#0284c7;--danger:#ef4444;--border:rgba(15,23,42,0.12)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#f7fafc,#f7fafc 60%,#eef5ff);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.app-header{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.header-inner h1{margin:8px 0;font-size:18px;letter-spacing:.2px;min-width:0;flex-shrink:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tab-btn{background:#ffffff;color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;min-height:44px;touch-action:manipulation}
+.tab-btn:hover{border-color:#cbd5e1}
+.tab-btn.active{background:linear-gradient(180deg,var(--brand),var(--brand-2));border:none;color:#ffffff}
+
+main{padding:16px 0}
+.tab{display:none}
+.tab.active{display:block}
+
+.card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 8px 18px rgba(2,8,23,.06)}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.card-header h2{margin:0;font-size:18px}
+.card-header .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-body{padding:16px}
+
+.input{background:#fff;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;outline:none;min-width:160px}
+.input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.35)}
+.checkbox{display:flex;gap:6px;align-items:center;color:var(--muted)}
+
+.btn{background:#ffffff;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:#f3f4f6}
+.btn.primary{background:linear-gradient(180deg,var(--brand),var(--brand-2));border:none;color:#ffffff}
+.btn.primary:hover{filter:brightness(0.98)}
+.btn.danger{background:linear-gradient(180deg,#f87171,var(--danger));border:none;color:#ffffff}
+
+.row{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.right{justify-content:flex-end;align-items:flex-end}
+.span-2{grid-column:span 2}
+
+.table-wrapper{border:1px solid var(--border);border-radius:12px;overflow:auto;background:#fff}
+.table{width:100%;border-collapse:separate;border-spacing:0}
+.table thead th{position:sticky;top:0;background:#f1f5f9;color:#374151;font-weight:600;text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+.table tbody td{padding:10px;border-bottom:1px solid var(--border)}
+.table tbody tr:hover{background:#f8fafc}
+.badge{padding:4px 8px;border-radius:999px;font-size:12px;display:inline-block}
+.badge.green{background:rgba(34,197,94,.12);color:#166534;border:1px solid rgba(34,197,94,.35)}
+.badge.gray{background:rgba(148,163,184,.15);color:#334155;border:1px solid rgba(148,163,184,.35)}
+.badge.orange{background:rgba(249,115,22,.12);color:#c2410c;border:1px solid rgba(249,115,22,.35)}
+.badge.blue{background:rgba(59,130,246,.12);color:#1d4ed8;border:1px solid rgba(59,130,246,.35)}
+.badge.danger{background:rgba(239,68,68,.12);color:#b91c1c;border:1px solid rgba(239,68,68,.35)}
+
+.bill{margin-top:16px;background:#fff;color:#111;padding:16px;border-radius:8px;border:1px solid var(--border)}
+#bill-header{text-align:center;margin-bottom:8px}
+#bill-body table{width:100%;border-collapse:collapse}
+#bill-body th,#bill-body td{border:1px solid #ddd;padding:6px}
+#bill-footer{margin-top:8px;text-align:right}
+.totals{margin:10px 0;color:#0f172a}
+.summary{padding:12px;border:1px dashed var(--border);border-radius:12px;background:#fff}
+
+.toast{position:fixed;right:16px;bottom:16px;min-width:240px;max-width:90vw;background:#111827;color:#f9fafb;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;opacity:0;transform:translateY(8px);transition:all .25s ease;pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{border-color:rgba(34,197,94,.3)}
+.toast.error{border-color:rgba(239,68,68,.35)}
+
+.chart{width:100%;height:280px;border:1px solid var(--border);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.chart canvas{width:100%;height:100%}
+.chart-legend{display:flex;gap:10px;align-items:center;color:#334155;margin-top:8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--brand)}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  /* Container adjustments */
+  .container {
+    padding: 12px;
+  }
+
+  /* Header responsive */
+  .header-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-inner h1 {
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Navigation tabs */
+  .tabs {
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 0 8px 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    padding: 10px 16px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Grid layouts */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  /* Card adjustments */
+  .card {
+    border-radius: 8px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .card-header .actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  /* Input and button adjustments */
+  .input {
+    min-width: 100%;
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px;
+  }
+
+  .btn {
+    padding: 12px 16px;
+    font-size: 14px;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Row adjustments */
+  .row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row .btn {
+    width: 100%;
+  }
+
+  /* Mobile Card Layout for Tables */
+  .table-wrapper {
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .table {
+    display: block;
+    border: none;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: block;
+    background: linear-gradient(180deg, #ffffff, #fefefe);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    width: 100%;
+  }
+
+  .table tr:hover {
+    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+    border-color: var(--brand);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: none;
+    padding: 8px 0;
+    font-size: 14px;
+    position: relative;
+    min-height: 24px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .table td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex: 0 0 auto;
+    margin-right: 12px;
+  }
+
+  .table td:last-child {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    margin-top: 12px;
+    padding-top: 12px;
+    justify-content: center;
+  }
+
+  .table td:last-child:before {
+    display: none;
+  }
+
+  /* Data value styling */
+  .table td:not(:last-child) {
+    font-weight: 500;
+  }
+
+  /* Special styling for different table types */
+  #items-table td:nth-child(1):before { content: '📦 Name'; }
+  #items-table td:nth-child(2):before { content: '💰 Price'; }
+  #items-table td:nth-child(3):before { content: '📊 Stock'; }
+  #items-table td:nth-child(4):before { content: '📝 Description'; }
+  #items-table td:nth-child(5):before { content: '🔄 Status'; }
+
+  #bill-items-table td:nth-child(1):before { content: '☑️ Select'; }
+  #bill-items-table td:nth-child(2):before { content: '📦 Name'; }
+  #bill-items-table td:nth-child(3):before { content: '💰 Price'; }
+  #bill-items-table td:nth-child(4):before { content: '📊 Stock'; }
+
+  #cart-table td:nth-child(1):before { content: '📦 Name'; }
+  #cart-table td:nth-child(2):before { content: '🔢 Qty'; }
+  #cart-table td:nth-child(3):before { content: '💰 Price'; }
+  #cart-table td:nth-child(4):before { content: '💵 Total'; }
+
+  #orders-table td:nth-child(1):before { content: '🧾 Bill No'; }
+  #orders-table td:nth-child(2):before { content: '👤 Customer'; }
+  #orders-table td:nth-child(3):before { content: '📞 Phone'; }
+  #orders-table td:nth-child(4):before { content: '💳 Payment'; }
+  #orders-table td:nth-child(5):before { content: '💵 Total'; }
+  #orders-table td:nth-child(6):before { content: '📅 Date'; }
+
+  #customers-table td:nth-child(1):before { content: '🆔 ID'; }
+  #customers-table td:nth-child(2):before { content: '👤 Name'; }
+  #customers-table td:nth-child(3):before { content: '📞 Phone'; }
+  #customers-table td:nth-child(4):before { content: '💰 Balance'; }
+  #customers-table td:nth-child(5):before { content: '🛒 Purchases'; }
+  #customers-table td:nth-child(6):before { content: '🔄 Status'; }
+
+  /* Special handling for customer table fields - prevent overflow */
+  #customers-table td {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #customers-table td:before {
+    margin-right: 0;
+    margin-bottom: 4px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* Customer ID styling */
+  #customers-table td:nth-child(1) {
+    font-weight: bold;
+    color: var(--brand);
+  }
+
+  /* Customer name handling - break long names */
+  #customers-table td:nth-child(2) {
+    word-break: break-word;
+    hyphens: auto;
+    max-width: 100%;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Phone number handling - break long numbers */
+  #customers-table td:nth-child(3) {
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 13px;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Balance amount styling - prevent overflow */
+  #customers-table td:nth-child(4) {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Purchases amount styling */
+  #customers-table td:nth-child(5) {
+    font-family: monospace;
+    font-size: 13px;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Status badge container */
+  #customers-table td:nth-child(6) {
+    width: 100%;
+  }
+
+  /* Action buttons in customer cards */
+  #customers-table td:last-child {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #customers-table td:last-child .btn {
+    flex: 1;
+    min-width: 80px;
+    max-width: calc(33.33% - 4px);
+    font-size: 11px;
+    padding: 6px 8px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  /* Badge adjustments */
+  .badge {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  /* Bill preview adjustments */
+  .bill {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  #bill-body th,
+  #bill-body td {
+    padding: 4px;
+    font-size: 12px;
+  }
+
+  /* Toast adjustments */
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+    min-width: auto;
+  }
+
+  /* Chart adjustments */
+  .chart {
+    height: 180px;
+  }
+
+  /* Enhanced table wrapper with scroll indicators */
+  .table-wrapper {
+    position: relative;
+  }
+
+  .table-wrapper:before {
+    content: '← Scroll for more →';
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .table-wrapper:hover:before {
+    opacity: 1;
+  }
+
+  /* Customer Forms Mobile Optimization */
+  #customer-form,
+  #customer-crud-form {
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin-bottom: 20px !important;
+    background: linear-gradient(180deg, #ffffff, #fefefe) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  #customer-form h3,
+  #customer-crud-form h3 {
+    grid-column: span 1 !important;
+    text-align: center !important;
+    margin: 0 0 16px 0 !important;
+    font-size: 16px !important;
+    color: var(--text) !important;
+  }
+
+  #customer-form h4 {
+    grid-column: span 1 !important;
+    margin: 16px 0 8px 0 !important;
+    font-size: 14px !important;
+    color: var(--text) !important;
+  }
+
+  /* Payment section in customer form */
+  #customer-form .field.span-2 .grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Select and button adjustments */
+  #customer-form select,
+  #customer-crud-form select {
+    min-width: 100% !important;
+    font-size: 16px !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+  }
+
+  #customer-form .btn,
+  #customer-crud-form .btn {
+    width: 100% !important;
+    margin: 4px 0 !important;
+  }
+
+  /* Payment validation styling */
+  #payment-validation {
+    margin-top: 12px !important;
+    padding: 8px !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+
+  /* Customer payment form in customers tab */
+  .grid[style*="border: 1px solid #f59e0b"] {
+    border: 1px solid #f59e0b !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin-top: 20px !important;
+    background: #fffbeb !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1) !important;
+  }
+
+  .grid[style*="border: 1px solid #f59e0b"] h3 {
+    grid-column: span 1 !important;
+    text-align: center !important;
+    margin: 0 0 16px 0 !important;
+    font-size: 16px !important;
+    color: #92400e !important;
+  }
+
+  /* Fix button in payment form */
+  #btn-update-payment {
+    background: #f59e0b !important;
+    color: white !important;
+    border: none !important;
+    width: 100% !important;
+  }
+
+  /* Enhanced touch targets */
+  .btn, .input, .tab-btn {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Better focus indicators for mobile */
+  .input:focus, .btn:focus, .tab-btn:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 8px;
+  }
+
+  .header-inner h1 {
+    font-size: 14px;
+  }
+
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .card-body {
+    padding: 8px;
+  }
+
+  .input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .table thead th {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+
+  .table tbody td {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .chart {
+    height: 180px;
+  }
+}
+
+@media print{
+  .app-header,.tabs,.tab:not(.active),#bill-items-table,#cart-table,#btn-generate-bill,#btn-add-selected,#btn-print,#bill-search,#discount,#totals,#tab-items,#tab-analytics,#tab-settings,.toast{display:none!important}
+  #tab-billing,#bill-preview{display:block!important}
+}
